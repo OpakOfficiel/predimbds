@@ -1,0 +1,12 @@
+# Contrôles rapides exécutés avant chaque commit (section 2.6 du cours).
+# Ils complètent le pipeline d'intégration continue sans le remplacer.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6          # version épinglée
+    hooks:
+      - id: ruff-check    # analyse statique
+      - id: ruff-format   # formatage
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks      # détection de secrets (clés, mots de passe)
